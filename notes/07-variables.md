@@ -2,17 +2,17 @@
 
 [PHP Basics — Variables](https://master.dev/courses/php/variables/)
 
-## Variable tanımlama
+## Declaring variables
 
-PHP’de variable adı $ ile başlar. İlk assignment ile variable’ı oluşturursun ve önceden type yazman gerekmez. Derste bir string, bir integer ve bir boolean kullanılıyor. Assignment ve `echo` gibi statement’ları ; ile bitir. Kapanış tag’i `?>`, hemen önündeki son statement’ı sonlandırabilir.
+PHP variable names start with `$`. Assign a value to create a variable. You can do this without declaring its type first. The lesson uses a string, an integer, and a boolean. End statements such as assignments and `echo` with a semicolon. A closing `?>` tag can also terminate the statement immediately before it.
 
 ## Case sensitivity
 
-`$name` ve `$Name` iki ayrı variable. Yalnızca `$name` tanımlıysa `$Name`’i okumak undefined variable warning’i verir. Buna karşılık true, false ve null için büyük veya küçük harf aynı anlama gelir.
+`$name` and `$Name` are different variables. If you define only `$name`, reading `$Name` produces an undefined variable warning. The values `true`, `false`, and `null` are case-insensitive.
 
-## Dynamic typing ve echo
+## Dynamic typing and echo
 
-Aynı variable önce string, sonra integer tutabilir. Java’da String olarak tanımladığın bir variable’a int atayamazsın. PHP’de `echo` kendi başına yeni satır eklemez. Ayrı satır istiyorsan double quotes içinde `\n` yazabilirsin. Bu CLI örneği bir class veya main method olmadan yukarıdan aşağıya çalışır.
+The same PHP variable can hold a string and later an integer. In Java, a variable declared as `String` cannot be assigned an `int`. PHP’s `echo` does not add a newline automatically. Use `\n` inside double quotes to start a new line. This CLI example runs from top to bottom without a class or a main method.
 
 ```php
 <?php
@@ -25,7 +25,7 @@ echo $name;
 
 ## Variable variables
 
-`$$name` ifadesinde PHP, `$name`’in içindeki string’i başka bir variable’ın adı olarak kullanır. Bu örnekte `$name`’in değeri 'course' olduğu için assignment `$course`’a yapılır.
+In `$$name`, PHP uses the string stored in `$name` as the name of another variable. Here, `$name` holds `'course'`, so the assignment sets `$course`.
 
 ```php
 <?php

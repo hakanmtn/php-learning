@@ -38,3 +38,19 @@ calculateTax(tax: 0.10, price: 3000); // 300
 ## Mixing positional and named arguments
 
 Put positional arguments first. The lesson then adds `$taxName` as a third, optional parameter. With that parameter in the signature, `calculateTax(3000, taxName: 'State Tax')` supplies the label and leaves `$tax` at its default of 5%.
+
+## Practice example
+
+`calculateTax(100, 0.18)` returns the number `18`. The typed version below performs the same calculation and returns the formatted string `"USD 18"`. The caller prints that string with `echo`.
+
+```php
+function calculateTax2(float $price, float $tax, string $currency = "USD") {
+    return "$currency " . ($price * $tax);
+}
+
+echo calculateTax2(tax: 0.18, price: 100, currency: "USD"); // USD 18
+```
+
+Calling `calculateTax2(100, 0.18)` also returns `"USD 18"` because `$currency` defaults to `"USD"`. Both `$price` and `$tax` are required.
+
+Choose a descriptive function name, such as `calculateTax`, and follow the project's naming style. Both camelCase and snake_case are valid. PHP function names cannot contain the hyphens used in kebab-case.

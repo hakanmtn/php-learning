@@ -8,6 +8,12 @@ A `while` loop checks its condition before each iteration. If the first check is
 
 ## for with an index
 
+The examples below use this list:
+
+```php
+$countries = ["Turkey", "Germany", "USA", "France", "Italy"];
+```
+
 The country list uses integer keys starting at zero. Use `count($countries)` as the upper bound. The loop looks like a Java `for` loop, with `$i` written with a dollar sign in all three parts.
 
 ```php
@@ -28,10 +34,16 @@ foreach ($countries as $i => $country) {
 
 ## foreach in HTML
 
-When mixing PHP with HTML, `foreach (...):` opens the loop and `endforeach;` closes it. The HTML is emitted once per country. The short echo tag `<?= ... ?>` inserts the current value.
+When mixing PHP with HTML, `foreach (...):` opens the loop and `endforeach;` closes it. Each iteration renders a list item with the country's index and name. The version below includes the closing `</article>` and `</li>` tags.
 
 ```php
-<?php foreach ($countries as $country): ?>
-    <article><h1><?= $country ?></h1></article>
+<ul>
+<?php foreach ($countries as $i => $country): ?>
+    <li>
+        <article>
+            <h2><?php echo $i ?> : <?php echo $country; ?></h2>
+        </article>
+    </li>
 <?php endforeach; ?>
+</ul>
 ```

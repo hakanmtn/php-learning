@@ -24,6 +24,10 @@ while (($row = $result->fetchArray(SQLITE3_ASSOC)) !== false) {
 return $all;
 ```
 
+### What `SQLITE3_ASSOC` changes
+
+`SQLITE3_ASSOC` is a PHP constant that selects the fetch mode. It uses column names as array keys, so a row can look like `['id' => 1, 'title' => 'Life in Ancient Greek']` and its title is available as `$row['title']`. `SQLITE3_NUM` uses numeric indexes, such as `$row[1]` for the same title when `id` and `title` are the first two columns. `SQLITE3_BOTH`, the default, provides both sets of keys. Each mode still fetches one row per call.
+
 For example, the template can still read `$object["title"]`, `$object["description"]`, and `$object["image"]`. Before calling `new DB()`, the page needs to load the class file. Autoloading is covered in the next lesson.
 
 [PHP manual for fetchArray()](https://www.php.net/manual/en/sqlite3result.fetcharray.php)
